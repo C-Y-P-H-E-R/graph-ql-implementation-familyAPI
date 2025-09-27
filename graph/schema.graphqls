@@ -1,0 +1,18 @@
+type Character {
+  id: ID!
+  name: String!
+}
+
+input CharacterInput {
+  name: String!
+  id: ID
+}
+
+type Query {
+  Character(id: ID!): Character
+  Characters: [Character!]!
+}
+
+type Mutation {
+  upsertCharacter(input: CharacterInput!) : Character!
+}
